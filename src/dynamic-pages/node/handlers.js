@@ -1,12 +1,13 @@
 import routes from '../routes/routes.js';
 
 let accessToken = '';
+// A variable specifier keeps type checks independent of the optional, gitignored secrets file
+let accessTokenPath = '../../../secrets/access.js';
 
 try {
-  // @ts-expect-error
-  accessToken = (await import('../../../secrets/access.js')).default;
+  accessToken = (await import(accessTokenPath)).default;
 } catch (e) {
-  console.warn('No access token found at ../../../secrets/access.js');
+  console.warn(`No access token found at ${accessTokenPath}`);
   console.warn('Create secret token file to use simple auth check');
 }
 
