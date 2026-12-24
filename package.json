@@ -1,6 +1,6 @@
 {
   "name": "jsda-template",
-  "version": "0.1.17",
+  "version": "0.1.18",
   "description": "JSDA-Kit project template",
   "keywords": [
     "jsda",
@@ -29,7 +29,7 @@
     "build": "npx jsda build"
   },
   "dependencies": {
-    "@symbiotejs/symbiote": "^3.13.0",
+    "@symbiotejs/symbiote": "^3.13.1",
     "jsda-kit": "^1.10.0"
   },
   "devDependencies": {

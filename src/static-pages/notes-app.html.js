@@ -11,7 +11,6 @@ export default await getPage({
   CSS_PATH: 'notes-app/index.css',
   JS_PATH: 'notes-app/index.js',
   CONTENT: applyData(app, {
-    // Server rendering escapes these characters inside scripts too, which would change the data
-    ROUTES: JSON.stringify({ routes }).replace(/[<>&]/g, (char) => '\\u00' + char.charCodeAt(0).toString(16)),
+    ROUTES: JSON.stringify({ routes }).replaceAll('<', '\\u003c'),
   }),
 });
