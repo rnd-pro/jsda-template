@@ -30,7 +30,7 @@ Powered by **[JSDA-Kit](https://github.com/rnd-pro/jsda-kit)** as the core under
 - **HTML-app Starter** — a task board with HTML-defined custom elements, reactive JSON state, record editing, search, filters and explicit browser saving. Application behavior is declared in HTML; the JavaScript entry only loads the runtime.
 - **Powerful Isomorphic Application Data Management** - flexible Pub/Sub based data context objects (Symbiote.js).
 - **Automated Import Maps** — CDN-resolved import maps generated from `package.json` dependencies for efficient resource sharing (micro-frontend architecture, widgets, etc.).
-- **Markdown to HTML** - render Markdown files from the project or from installed packages.
+- **Markdown to HTML** - render Markdown files from the project or from its dependencies.
 - **Code Highlighting** — fenced code blocks in Markdown are syntax-highlighted at build time.
 - **Asset Minification & Bundling** — on-the-fly minification of JS, CSS, HTML, and SVG with configurable excludes.
 - **Sitemap Generation** — automatic `sitemap.xml` output during SSG builds with exclude patterns.
