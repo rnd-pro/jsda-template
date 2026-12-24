@@ -3,9 +3,9 @@
 ![JSDAStack](https://img.shields.io/badge/JSDAStack-Template-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Node](https://img.shields.io/badge/node-%3E%3D22.15-brightgreen)
-![JSDA Kit](https://img.shields.io/badge/jsda--kit-1.8.0-orange)
+![JSDA Kit](https://img.shields.io/badge/jsda--kit-1.9.0-orange)
 ![Symbiote.js](https://img.shields.io/badge/Symbiote.js-3.13.0-orange)
-![Cloud Images Toolkit](https://img.shields.io/badge/cloud--images--toolkit-1.3.11-orange)
+![Cloud Images Toolkit](https://img.shields.io/badge/cloud--images--toolkit-1.3.12-orange)
 [![Live Demo](https://img.shields.io/badge/demo-GitHub%20Pages-blue?logo=github)](https://rnd-pro.github.io/jsda-template/)
 
 A starter template for building modern web projects with the **JSDA-Stack**. 
