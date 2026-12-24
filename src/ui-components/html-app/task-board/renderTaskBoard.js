@@ -80,7 +80,6 @@ const BOARD_STATE = {
 function toScriptJson(data) {
   return JSON.stringify(data)
     .replaceAll('<', '\\u003c')
-    .replaceAll('$', '\\u0024')
     .replaceAll('{[', '{\\u005b');
 }
 
