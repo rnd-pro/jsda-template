@@ -9,18 +9,9 @@ export class SidePanel extends Symbiote {
 
   renderCallback() {
     this.tabIndex = 0;
-    let menuItems = [...this.querySelectorAll('a')];
-    let current;
-    menuItems.forEach((el) => {
-      let elHref = el.getAttribute('href').replace('./', '').trim();
-      if (elHref && window.location.pathname.includes(elHref)) {
-        el.setAttribute('current', '');
-        current = el;
-      }
-    });
-    if (!current) {
-      this.querySelector('a')?.setAttribute('current', '');
-    }
+    // The home link comes first and matches every page, so the last match is the most specific one
+    let current = [...this.querySelectorAll('a')].findLast((el) => window.location.pathname.startsWith(el.pathname));
+    current?.setAttribute('current', '');
   }
 }
 
