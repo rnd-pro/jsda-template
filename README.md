@@ -105,7 +105,7 @@ npm run serve
 
 The server starts at `http://localhost:3000`. Routes are defined in `src/dynamic-pages/routes/routes.js`. The `/404/` route is the page for unknown addresses.
 
-### Login Example
+### Dashboard and Login
 
 The `/dashboard/` page opens only with an access token. Put your own token into `secrets/access.js` and restart the server:
 
@@ -113,7 +113,15 @@ The `/dashboard/` page opens only with an access token. Put your own token into 
 export default 'your-access-token';
 ```
 
-Then enter the same token on the login page. The check is in `src/dynamic-pages/node/handlers.js`. It is a minimal example with one shared token, so use a complete authentication solution for real accounts.
+Then enter the same token on the login page. The dashboard lists the notes from the [notes example](#notes-example), including drafts that the static site does not have, and previews them. It shows how the dynamic server works:
+
+- `src/dynamic-pages/node/handlers.js` checks the token and provides the data for every request.
+- `src/dynamic-pages/node/dashboard.js` renders the list, the tag filter and the previews. They work without JavaScript.
+- `note-list` is rendered on the server and sorts the notes in the browser. `server-info` runs only on the server.
+- Private data is added only for the `/dashboard/` route. Files in `src/dynamic-pages/` also open by their own addresses without the login, so do not put private data into page modules.
+- Pages that depend on the login are excluded from the page cache in `project.cfg.js`.
+
+It is a minimal example with one shared token, so use a complete authentication solution for real accounts.
 
 ### Production Build
 
@@ -131,7 +139,7 @@ Open `/notes/` on the static development server. One folder of Markdown files be
 - `index.html.js`, `index.json.js` and `index.xml.js` turn the array into a page, a JSON file and an RSS feed
 - every note folder has its text in `note.md` and makes a page and an HTML fragment for use in other pages
 
-To add a note, copy a note folder and edit its `note.md`.
+To add a note, copy a note folder and edit its `note.md`. A folder with a name that starts with `exclude-` is a draft: the static site skips it, and the dashboard shows it.
 
 ### Notes App
 

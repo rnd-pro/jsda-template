@@ -1,9 +1,9 @@
 import styles from '../css/index.css.js';
-import htmlApp from '../../ui-components/html-app/styles.css.js';
+import app from '../../common-styles/app.css.js';
 
 export default /*css*/ `
 ${styles}
-${htmlApp}
+${app}
 
 :root {
   color-scheme: light;
@@ -24,16 +24,9 @@ ${htmlApp}
     --clr-light: #f5ecd9;
     --clr-dark: #35281e;
   }
-
-  &:has([data-palette="ink"]) {
-    --clr-light: #e4ecf5;
-    --clr-dark: #14263b;
-  }
 }
 
 .notes-app {
-  accent-color: var(--clr-2);
-
   button, select, [type="search"] {
     background-color: var(--clr-1);
     color: var(--clr-2);
@@ -44,29 +37,11 @@ ${htmlApp}
     align-items: center;
   }
 
-  nav a {
-    padding: var(--gap-mid);
-    border: var(--gap-min) solid currentColor;
-    text-decoration: none;
-  }
-
   nav[data-route="notes"] a[href="?notes"],
   nav[data-route="favorites"] a[href="?favorites"],
   nav[data-route="settings"] a[href="?settings"] {
     background-color: var(--clr-2);
     color: var(--clr-1);
-  }
-
-  note-item {
-    display: grid;
-    justify-items: start;
-    gap: var(--gap-mid);
-    padding-block: var(--gap-max);
-    border-bottom: 1px solid currentColor;
-
-    p {
-      margin: 0;
-    }
   }
 
   [data-summaries="false"] note-item p {

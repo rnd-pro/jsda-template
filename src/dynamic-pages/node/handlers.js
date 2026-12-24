@@ -1,4 +1,4 @@
-const LOGIN_COOKIE = 'access_token';
+import { ACCESS_COOKIE } from '../../ui-components/universal/login-widget/accessCookie.js';
 
 let accessToken = '';
 // A variable specifier keeps type checks independent of the optional, gitignored secrets file
@@ -16,7 +16,7 @@ try {
  * @returns {Boolean}
  */
 function isLoggedIn(headers) {
-  let cookie = LOGIN_COOKIE + '=' + encodeURIComponent(accessToken);
+  let cookie = ACCESS_COOKIE + '=' + encodeURIComponent(accessToken);
   return !!accessToken && !!headers.cookie?.split('; ').includes(cookie);
 }
 
@@ -26,7 +26,7 @@ function isLoggedIn(headers) {
  */
 function getLoginMessage(headers) {
   if (!accessToken) return 'Login is not set up. Add your access token to secrets/access.js and restart the server.';
-  let hasWrongToken = headers.cookie?.includes(LOGIN_COOKIE + '=') && !isLoggedIn(headers);
+  let hasWrongToken = headers.cookie?.includes(ACCESS_COOKIE + '=') && !isLoggedIn(headers);
   return hasWrongToken ? 'Wrong access token.' : '';
 }
 
@@ -38,8 +38,15 @@ function getLoginMessage(headers) {
  * @returns {Promise<Object<string, string>>}
  */
 export async function getDataFn(route, url, headers) {
+  let dashboard = '';
+  if (route === '/dashboard/' && isLoggedIn(headers)) {
+    // Loaded on request, because it uses the project configuration, which itself loads this file
+    let { renderDashboard } = await import('./dashboard.js');
+    dashboard = await renderDashboard(url);
+  }
   return {
     LOGIN_MESSAGE: getLoginMessage(headers),
+    DASHBOARD: dashboard,
   };
 }
 

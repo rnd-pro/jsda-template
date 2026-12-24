@@ -8,6 +8,7 @@ import fs from 'node:fs';
  * @property {String} date Publication date, for example `2026-12-24`
  * @property {String} summary
  * @property {String[]} tags
+ * @property {Boolean} isDraft
  * @property {String} markdown Text without the header fields
  */
 
@@ -33,15 +34,25 @@ function readNote(id) {
     date: fields.date,
     summary: fields.summary,
     tags: (fields.tags || '').split(',').map((tag) => tag.trim()).filter(Boolean),
+    isDraft: id.startsWith('exclude-'),
     markdown,
   };
 }
 
-/** @type {Note[]} Newest first, without the `copy-*` and `exclude-*` folders that the build treats separately */
-export const notes = fs.readdirSync(new URL('./', import.meta.url), { withFileTypes: true })
-  .filter((entry) => entry.isDirectory() && !/^(copy|exclude)-/.test(entry.name))
-  .map((entry) => readNote(entry.name))
-  .sort((a, b) => b.date.localeCompare(a.date));
+/**
+ * Newest first
+ * @param {Boolean} [withDrafts] Drafts are the `exclude-*` folders, which the build skips
+ * @returns {Note[]}
+ */
+export function readNotes(withDrafts = false) {
+  let skippedFolders = withDrafts ? /^copy-/ : /^(copy|exclude)-/;
+  return fs.readdirSync(new URL('./', import.meta.url), { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && !skippedFolders.test(entry.name))
+    .map((entry) => readNote(entry.name))
+    .sort((a, b) => b.date.localeCompare(a.date));
+}
+
+export const notes = readNotes();
 
 /**
  * @param {String} moduleUrl `import.meta.url` of a file in the note folder

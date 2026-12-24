@@ -1,4 +1,5 @@
 import Symbiote from '@symbiotejs/symbiote';
+import { setAccessCookie } from './accessCookie.js';
 import styles from './styles.css.js';
 import template from './template.js';
 
@@ -10,9 +11,13 @@ export class LoginWidget extends Symbiote {
   /** @param {SubmitEvent} e */
   onLogin(e) {
     e.preventDefault();
-    let token = encodeURIComponent(this.ref.password.value.trim());
-    document.cookie = `access_token=${token}; path=/; SameSite=Lax`;
-    window.location.href = '/dashboard/';
+    setAccessCookie(this.ref.password.value.trim());
+    // The login page is also shown at the addresses of the protected pages
+    if (window.location.pathname.startsWith('/dashboard')) {
+      window.location.reload();
+    } else {
+      window.location.href = '/dashboard/';
+    }
   }
 }
 

@@ -1,7 +1,7 @@
-import htmlApp from '../styles.css.js';
+import app from '../../../common-styles/app.css.js';
 
 export default /*css*/ `
-${htmlApp}
+${app}
 
 .task-board {
   .task-title {

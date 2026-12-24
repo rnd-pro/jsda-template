@@ -1,5 +1,8 @@
+/** Controls, navigation and lists of the application examples */
 export default /*css*/ `
-.html-app {
+.app {
+  accent-color: var(--clr-2);
+
   sym-context:not(:defined) {
     display: none;
   }
@@ -27,6 +30,29 @@ export default /*css*/ `
 
   fieldset {
     margin: 0;
+  }
+
+  nav a {
+    padding: var(--gap-mid);
+    border: var(--gap-min) solid currentColor;
+    text-decoration: none;
+
+    &[aria-current="page"] {
+      background-color: var(--clr-2);
+      color: var(--clr-1);
+    }
+  }
+
+  note-item {
+    display: grid;
+    justify-items: start;
+    gap: var(--gap-mid);
+    padding-block: var(--gap-max);
+    border-bottom: 1px solid currentColor;
+
+    p {
+      margin: 0;
+    }
   }
 
   [hidden] {
