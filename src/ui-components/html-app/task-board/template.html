@@ -1,13 +1,10 @@
-<h1>HTML-app task board</h1>
-<p>Create, edit and filter tasks using HTML and JSON. Save keeps the task list in this browser for your next visit.</p>
-
 <div class="app task-board">
   <sym-component reg="starter-task">
     <template>
       <div class="toolbar task-row" role="listitem">
         <label class="task-done">
           <input type="checkbox" toolname="set_task_done" tooldescription="Mark this task as done or not done."
-            bind="checked: done; onchange: [item-pub]done">
+            bind="checked: done; @checked: done; onchange: [item-pub]done">
           Done
         </label>
         <label class="task-title">Task title
@@ -20,109 +17,73 @@
     </template>
   </sym-component>
 
-  <sym-context ctx="TASKS" storage-key="jsda-template-tasks" storage-keys="tasks">
-    <script type="application/json">
-      {
-        "tasks": [
-          {"id": "explore", "title": "Explore the HTML-app starter", "done": false},
-          {"id": "customize", "title": "Customize this template", "done": false}
-        ],
-        "draft": {"title": "", "done": false},
-        "query": "",
-        "filter": {},
-        "allFilter": {},
-        "activeFilter": {"done": false},
-        "completedFilter": {"done": true},
-        "sort": {"field": "added", "direction": "asc"},
-        "addedOrder": {"field": "added", "direction": "asc"},
-        "titleOrder": {"field": "title", "direction": "asc"},
-        "titleReverse": {"field": "title", "direction": "desc"},
-        "shown": 0,
-        "total": 0
-      }
-    </script>
+  <sym-context ctx="TASKS" {[CONTEXT]}>
+    <script type="application/json">{[STATE]}</script>
 
-    <sym-context bind="$: TASKS/draft" pub-to="TASKS/draft">
-      <form class="toolbar" action-data="TASKS/draft" action-reset="TASKS/draft"
-        toolname="add_task" toolautosubmit tooldescription="Add the new task to the list and clear the field."
-        bind="onsubmit: [append]TASKS/tasks">
-        <label class="task-title">New task
-          <input required name="title" placeholder="What needs doing?"
-            toolname="edit_new_task_title" tooldescription="Set the title of the new task. Submit the form to add it."
-            bind="value: title; oninput: [pub-to]title">
+    <!-- An edit during loading would keep the old tasks and get the version of the new ones -->
+    <div bind="inert: TASKS/+loading">
+      <sym-context bind="$: TASKS/draft" pub-to="TASKS/draft">
+        <form class="toolbar" action-data="TASKS/draft" action-reset="TASKS/draft"
+          toolname="add_task" toolautosubmit tooldescription="Add the new task to the list and clear the field."
+          bind="onsubmit: [append]TASKS/tasks">
+          <label class="task-title">New task
+            <input required name="title" placeholder="What needs doing?"
+              toolname="edit_new_task_title" tooldescription="Set the title of the new task. Submit the form to add it."
+              bind="value: title; oninput: [pub-to]title">
+          </label>
+          <button type="submit">Add task</button>
+        </form>
+      </sym-context>
+
+      <div class="toolbar">
+        <label class="task-title">Search tasks
+          <input type="search" toolname="search_tasks" tooldescription="Show only tasks with this text in the title."
+            bind="value: query; oninput: [pub-to]query">
         </label>
-        <button type="submit">Add task</button>
-      </form>
-    </sym-context>
+        <fieldset>
+          <legend>Show tasks</legend>
+          <label><input type="radio" name="task-filter" checked action-data="TASKS/allFilter"
+            toolname="show_all_tasks" tooldescription="Show all tasks."
+            bind="onchange: [set]TASKS/filter"> All</label>
+          <label><input type="radio" name="task-filter" action-data="TASKS/activeFilter"
+            toolname="show_active_tasks" tooldescription="Show only tasks that are not done."
+            bind="onchange: [set]TASKS/filter"> Active</label>
+          <label><input type="radio" name="task-filter" action-data="TASKS/completedFilter"
+            toolname="show_completed_tasks" tooldescription="Show only done tasks."
+            bind="onchange: [set]TASKS/filter"> Completed</label>
+        </fieldset>
+        <fieldset>
+          <legend>Order</legend>
+          <label><input type="radio" name="task-order" checked action-data="TASKS/addedOrder"
+            toolname="sort_tasks_as_added" tooldescription="Show tasks in the order they were added."
+            bind="onchange: [set]TASKS/sort"> As added</label>
+          <label><input type="radio" name="task-order" action-data="TASKS/titleOrder"
+            toolname="sort_tasks_by_title" tooldescription="Order tasks by title, from A to Z."
+            bind="onchange: [set]TASKS/sort"> Title, A to Z</label>
+          <label><input type="radio" name="task-order" action-data="TASKS/titleReverse"
+            toolname="sort_tasks_by_title_reverse" tooldescription="Order tasks by title, from Z to A."
+            bind="onchange: [set]TASKS/sort"> Title, Z to A</label>
+        </fieldset>
+      </div>
 
-    <div class="toolbar">
-      <label class="task-title">Search tasks
-        <input type="search" toolname="search_tasks" tooldescription="Show only tasks with this text in the title."
-          bind="value: query; oninput: [pub-to]query">
-      </label>
-      <fieldset>
-        <legend>Show tasks</legend>
-        <label><input type="radio" name="task-filter" checked action-data="TASKS/allFilter"
-          toolname="show_all_tasks" tooldescription="Show all tasks."
-          bind="onchange: [set]TASKS/filter"> All</label>
-        <label><input type="radio" name="task-filter" action-data="TASKS/activeFilter"
-          toolname="show_active_tasks" tooldescription="Show only tasks that are not done."
-          bind="onchange: [set]TASKS/filter"> Active</label>
-        <label><input type="radio" name="task-filter" action-data="TASKS/completedFilter"
-          toolname="show_completed_tasks" tooldescription="Show only done tasks."
-          bind="onchange: [set]TASKS/filter"> Completed</label>
-      </fieldset>
-      <fieldset>
-        <legend>Order</legend>
-        <label><input type="radio" name="task-order" checked action-data="TASKS/addedOrder"
-          toolname="sort_tasks_as_added" tooldescription="Show tasks in the order they were added."
-          bind="onchange: [set]TASKS/sort"> As added</label>
-        <label><input type="radio" name="task-order" action-data="TASKS/titleOrder"
-          toolname="sort_tasks_by_title" tooldescription="Order tasks by title, from A to Z."
-          bind="onchange: [set]TASKS/sort"> Title, A to Z</label>
-        <label><input type="radio" name="task-order" action-data="TASKS/titleReverse"
-          toolname="sort_tasks_by_title_reverse" tooldescription="Order tasks by title, from Z to A."
-          bind="onchange: [set]TASKS/sort"> Title, Z to A</label>
-      </fieldset>
+      <p role="status"><span bind="textContent: shown"></span> of <span bind="textContent: total"></span> tasks shown</p>
+      <sym-collection bind="ssrMode: TASKS/hydrate" data="TASKS/tasks" filter="TASKS/filter" search="TASKS/query" search-fields="title"
+        sort="TASKS/sort"
+        pub-map="TASKS/shown: count; TASKS/total: totalCount">
+        <p bind="hidden: !empty">No matching tasks.</p>
+        <div class="task-list" role="list" itemize="items" item-tag="starter-task"></div>
+      </sym-collection>
+
+      <div class="toolbar">
+        <button type="button" action-match="TASKS/allFilter" action-data="TASKS/completedFilter"
+          toolname="complete_all_tasks" tooldescription="Mark every task as done, also tasks hidden by the search or filter."
+          bind="onclick: [patch-matching]TASKS/tasks">Complete all</button>
+        <button type="button" action-match="TASKS/completedFilter"
+          toolname="clear_completed_tasks" tooldescription="Delete all done tasks from the list. The saved list changes only with the next save."
+          bind="onclick: [remove-matching]TASKS/tasks">Clear completed</button>
+      </div>
     </div>
 
-    <p role="status"><span bind="textContent: shown"></span> of <span bind="textContent: total"></span> tasks shown</p>
-    <sym-collection data="TASKS/tasks" filter="TASKS/filter" search="TASKS/query" search-fields="title"
-      sort="TASKS/sort"
-      pub-map="TASKS/shown: count; TASKS/total: totalCount">
-      <div class="task-list" role="list" itemize="items" item-tag="starter-task"></div>
-      <p bind="hidden: !empty">No matching tasks.</p>
-    </sym-collection>
-
-    <div class="toolbar">
-      <button type="button" action-match="TASKS/allFilter" action-data="TASKS/completedFilter"
-        toolname="complete_all_tasks" tooldescription="Mark every task as done, also tasks hidden by the search or filter."
-        bind="onclick: [patch-matching]TASKS/tasks">Complete all</button>
-      <button type="button" action-match="TASKS/completedFilter"
-        toolname="clear_completed_tasks" tooldescription="Delete all done tasks. Restoring the saved tasks brings them back until the next save."
-        bind="onclick: [remove-matching]TASKS/tasks">Clear completed</button>
-    </div>
-
-    <div class="toolbar">
-      <form toolname="save_tasks" toolautosubmit tooldescription="Save the task list in this browser." bind="onsubmit: [persist]TASKS">
-        <button type="submit">Save in this browser</button>
-      </form>
-      <button type="button" toolname="restore_saved_tasks" tooldescription="Replace the list with the tasks saved in this browser."
-        bind="onclick: [restore]TASKS">Restore saved tasks</button>
-      <sym-conditional when="TASKS/+storageDirty"><span>Unsaved changes</span></sym-conditional>
-      <sym-conditional when="TASKS/+storageFound"><span>A saved list is available.</span></sym-conditional>
-    </div>
-    <p role="alert" bind="textContent: +storageErrorMessage"></p>
-    <sym-conditional when="TASKS/+storageConflict">
-      <p>The saved list changed in another tab. Restore it or keep the current list.</p>
-      <button type="button" action-overwrite toolname="overwrite_saved_tasks"
-        tooldescription="Replace the list saved by another tab with the current list."
-        bind="onclick: [persist]TASKS">Keep this list</button>
-    </sym-conditional>
+    {[SAVING]}
   </sym-context>
 </div>
-
-<noscript><p>Enable JavaScript to use the task board.</p></noscript>
-<p>The task board runs in the browser; the existing component examples demonstrate server rendering.
-  Read the <a href="https://github.com/symbiotejs/symbiote.js/blob/main/html-app/README.md">HTML-app guide</a>
-  to add JSON sources, imported HTML fragments or routing.</p>

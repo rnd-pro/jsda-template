@@ -3,8 +3,8 @@
 ![JSDAStack](https://img.shields.io/badge/JSDAStack-Template-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Node](https://img.shields.io/badge/node-%3E%3D22.15-brightgreen)
-![JSDA Kit](https://img.shields.io/badge/jsda--kit-1.10.0-orange)
-![Symbiote.js](https://img.shields.io/badge/Symbiote.js-3.13.0-orange)
+![JSDA Kit](https://img.shields.io/badge/jsda--kit-1.11.0-orange)
+![Symbiote.js](https://img.shields.io/badge/Symbiote.js-3.13.2-orange)
 ![Cloud Images Toolkit](https://img.shields.io/badge/cloud--images--toolkit-1.3.12-orange)
 [![Live Demo](https://img.shields.io/badge/demo-GitHub%20Pages-blue?logo=github)](https://rnd-pro.github.io/jsda-template/)
 
@@ -54,6 +54,7 @@ Powered by **[JSDA-Kit](https://github.com/rnd-pro/jsda-kit)** as the core under
 ├── cit/                            # Cloud Images Toolkit workspace
 ├── dist/                           # Output directory for the static build
 ├── secrets/                        # Sensitive data (e.g. auth configurations), not stored in git
+├── data/                           # Tasks saved by the dynamic server, not stored in git
 │
 ├── project.cfg.js                  # Main project configuration
 ├── cit-config.json                 # Cloud Images Toolkit configuration
@@ -123,6 +124,17 @@ Then enter the same token on the login page. The dashboard lists the notes from 
 
 It is a minimal example with one shared token, so use a complete authentication solution for real accounts.
 
+### Tasks on the Server
+
+The `/dashboard/tasks/` page is the [task board](#html-app-starter) with one difference: the tasks are saved on the server and shared by everybody who has the access token. There is no custom browser code for it:
+
+- The server renders the board with the saved tasks, and the browser takes the page over without drawing it again. The list can be read without JavaScript.
+- `sync` saves the tasks to `/api/tasks/`. `getResponseFn` in `src/dynamic-pages/node/handlers.js` answers this address.
+- `src/dynamic-pages/node/tasks.js` checks the login, the origin of the request and every task, and writes `data/tasks.json`. Until the first save, the page shows two sample tasks.
+- A save is refused when somebody else has saved in the meantime. The page then offers to use the saved tasks or to keep the current ones.
+
+The origin check compares the `Origin` and `Host` headers, so a proxy in front of the server has to pass the original `Host`.
+
 ### Production Build
 
 ```bash
@@ -157,7 +169,7 @@ The router keeps the current view in the query, for example `?favorites`, so the
 
 Open `/pages/html-app/` on the static development server, or `/html-app/` on the dynamic server. The static example also works under a deployment subdirectory, such as GitHub Pages. Use the **HTML-app Starter** navigation link to find it.
 
-The shared [task-board template](./src/ui-components/html-app/task-board/template.html) contains the application:
+The [task-board template](./src/ui-components/html-app/task-board/template.html) contains the application. `renderTaskBoard.js` in the same folder adds the initial data and the controls for saving:
 
 - `sym-context` declares the task list and draft as JSON. The nested draft context uses `bind` for incoming data and `pub-to` for edits.
 - `sym-component reg="starter-task"` defines a reusable custom element entirely in HTML. `sym-collection` renders its instances with Itemize, preserving record IDs while searching and filtering.
@@ -166,7 +178,7 @@ The shared [task-board template](./src/ui-components/html-app/task-board/templat
 
 Both page entries import `@symbiotejs/symbiote/html-app/webmcp`. It is the HTML-app runtime with [WebMCP](https://github.com/symbiotejs/symbiote.js/blob/main/docs/webmcp.md) support: controls with a `toolname` are also offered as tools to browser agents. Import `@symbiotejs/symbiote/html-app` if you do not need it. The package is a direct dependency, and `project.cfg.js` maps its entries to versioned CDN modules. Shared styling lives beside the HTML fragment; no application classes or custom event handlers are needed for this example.
 
-This task board initializes in the browser. The existing universal components still demonstrate JSDA's SSR and hydration path. For HTML-app SSR, follow the foundation's [server rendering and hydration contract](https://github.com/symbiotejs/symbiote.js/blob/main/html-app/README.md#server-rendering-and-hydration), including explicit owner cleanup and hydration bindings.
+This task board starts in the browser. For the same board rendered and saved on the server, see [Tasks on the Server](#tasks-on-the-server).
 
 Browser saving needs HTTPS or loopback HTTP, Web Locks and IndexedDB. It stores data for the current origin, without sending it to a server. Static and dynamic development servers on different ports have separate saved lists. See the [HTML-app guide](https://github.com/symbiotejs/symbiote.js/blob/main/html-app/README.md) for JSON sources, trusted HTML imports, routing and HTTP synchronization.
 

@@ -3,7 +3,8 @@ export default /*css*/ `
 .app {
   accent-color: var(--clr-2);
 
-  sym-context:not(:defined) {
+  /* A context with "sync" is rendered on the server and can be read without JavaScript */
+  sym-context:not(:defined, [sync]) {
     display: none;
   }
 

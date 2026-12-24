@@ -1,4 +1,4 @@
-import { getDataFn, getRouteFn } from './src/dynamic-pages/node/handlers.js';
+import { getDataFn, getResponseFn, getRouteFn } from './src/dynamic-pages/node/handlers.js';
 
 /** @type { JSDA_CFG } */
 export default {
@@ -12,11 +12,13 @@ export default {
         '/',
         '/login/',
         '/dashboard/',
+        '/dashboard/tasks/',
       ],
     },
     baseDir: './src/dynamic-pages/',
     getRouteFn,
     getDataFn,
+    getResponseFn,
   },
   static: {
     outputDir: './dist',

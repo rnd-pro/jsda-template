@@ -1,4 +1,5 @@
 import { ACCESS_COOKIE } from '../../ui-components/universal/login-widget/accessCookie.js';
+import { answerTasksRequest, renderTasks } from './tasks.js';
 
 let accessToken = '';
 // A variable specifier keeps type checks independent of the optional, gitignored secrets file
@@ -12,7 +13,7 @@ try {
 }
 
 /**
- * @param {import('http').IncomingHttpHeaders} headers
+ * @param {Pick<import('http').IncomingHttpHeaders, 'cookie'>} headers
  * @returns {Boolean}
  */
 function isLoggedIn(headers) {
@@ -47,6 +48,7 @@ export async function getDataFn(route, url, headers) {
   return {
     LOGIN_MESSAGE: getLoginMessage(headers),
     DASHBOARD: dashboard,
+    TASKS: route === '/dashboard/tasks/' && isLoggedIn(headers) ? renderTasks() : '',
   };
 }
 
@@ -57,6 +59,19 @@ export async function getDataFn(route, url, headers) {
  * @returns {Promise<String>}
  */
 export async function getRouteFn(url, headers) {
-  let isDashboard = /^\/dashboard\/?$/.test(url.split('?')[0]);
+  let isDashboard = /^\/dashboard(\/|$)/.test(url.split('?')[0]);
   return isDashboard && !isLoggedIn(headers) ? '/login/' : '';
+}
+
+/**
+ * Called for every request. Without a returned response, the server continues with files and routes
+ * @param {Request} request
+ * @returns {Promise<Response | void>}
+ */
+export async function getResponseFn(request) {
+  if (new URL(request.url).pathname === '/api/tasks/') {
+    return answerTasksRequest(request, isLoggedIn({
+      cookie: request.headers.get('cookie') || '',
+    }));
+  }
 }

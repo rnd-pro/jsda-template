@@ -1,5 +1,5 @@
 import { getPage } from '../../getPage.js';
-import { icon } from '../../../icons/icon.js';
+import { renderDashboardHeader } from './header.js';
 
 export const ssrImports = [
   './src/ui-components/server-only/server-info/logic.js',
@@ -11,6 +11,6 @@ export default getPage({
   TITLE: 'Dashboard',
   CSS_PATH: 'routes/dashboard/dashboard.css.js',
   JS_PATH: 'routes/dashboard/index.js',
-  HEADER_CONTENT: /*html*/ `${icon('dashboard')} Dashboard<logout-button></logout-button>`,
+  HEADER_CONTENT: renderDashboardHeader('/dashboard/'),
   CONTENT: /*html*/ `<article class="app">{[DASHBOARD]}</article>`,
 });

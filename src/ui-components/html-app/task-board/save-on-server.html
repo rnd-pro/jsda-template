@@ -1,0 +1,22 @@
+<form class="toolbar" toolname="save_tasks" toolautosubmit tooldescription="Save the task list on the server."
+  bind="onsubmit: [sync]TASKS">
+  <fieldset bind="disabled: TASKS/+busy">
+    <button type="submit" bind="disabled: !TASKS/+dirty">Save</button>
+  </fieldset>
+  <sym-conditional when="TASKS/+dirty"><span>Unsaved changes</span></sym-conditional>
+</form>
+<sym-conditional when="TASKS/+loadErrorMessage"><div role="alert">The saved tasks are not loaded.</div></sym-conditional>
+<sym-conditional when="TASKS/+syncErrorMessage"><div role="alert">The tasks are not saved.</div></sym-conditional>
+<sym-conditional when="TASKS/+syncErrorMessage" is="HTTP request failed: 401.">
+  <div>Your login has ended. <a href="/login/" target="_blank">Log in</a> and save again.</div>
+</sym-conditional>
+<sym-conditional when="TASKS/+syncErrorMessage" is="HTTP request failed: 409.">
+  <!-- "Use saved" opens the page again. "Keep mine" gets the version of the saved tasks, so the next save replaces them -->
+  <dialog aria-labelledby="task-conflict" bind="open: TASKS/+syncErrorMessage">
+    <div id="task-conflict">Somebody else changed the saved tasks.</div>
+    <form class="toolbar" method="dialog">
+      <button formmethod="get" formaction="/dashboard/tasks/">Use saved</button>
+      <button bind="onclick: [load]TASKS">Keep mine</button>
+    </form>
+  </dialog>
+</sym-conditional>

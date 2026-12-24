@@ -1,5 +1,5 @@
-import fs from 'node:fs';
 import { getPage } from '../../getPage.js';
+import { renderBrowserTaskBoard } from '../../../ui-components/html-app/task-board/renderTaskBoard.js';
 
 export default await getPage({
   PAGE_PATH: 'pages/html-app/',
@@ -7,5 +7,5 @@ export default await getPage({
   HEADER_CONTENT: 'JSDA Stack Reference: HTML-app',
   CSS_PATH: 'pages/html-app/index.css',
   JS_PATH: 'pages/html-app/index.js',
-  CONTENT: fs.readFileSync(new URL('../../../ui-components/html-app/task-board/template.html', import.meta.url), 'utf8'),
+  CONTENT: renderBrowserTaskBoard(),
 });

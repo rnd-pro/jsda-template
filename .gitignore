@@ -25,4 +25,5 @@ cit/CIT_API_KEY
 
 ## Runtime
 secrets/
+/data/
 .env

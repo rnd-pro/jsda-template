@@ -1,0 +1,16 @@
+<div class="toolbar">
+  <form toolname="save_tasks" toolautosubmit tooldescription="Save the task list in this browser." bind="onsubmit: [persist]TASKS">
+    <button type="submit">Save in this browser</button>
+  </form>
+  <button type="button" toolname="restore_saved_tasks" tooldescription="Replace the list with the tasks saved in this browser."
+    bind="onclick: [restore]TASKS">Restore saved tasks</button>
+  <sym-conditional when="TASKS/+storageDirty"><span>Unsaved changes</span></sym-conditional>
+  <sym-conditional when="TASKS/+storageFound"><span>A saved list is available.</span></sym-conditional>
+</div>
+<p role="alert" bind="textContent: +storageErrorMessage"></p>
+<sym-conditional when="TASKS/+storageConflict">
+  <p>The saved list changed in another tab. Restore it or keep the current list.</p>
+  <button type="button" action-overwrite toolname="overwrite_saved_tasks"
+    tooldescription="Replace the list saved by another tab with the current list."
+    bind="onclick: [persist]TASKS">Keep this list</button>
+</sym-conditional>
