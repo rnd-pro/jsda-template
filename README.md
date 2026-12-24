@@ -82,7 +82,8 @@ The easiest way to start a new project is by using the JSDA-Kit built-in scaffol
 ```bash
 mkdir my-project
 cd my-project
-npx jsda scaffold
+npx jsda-kit scaffold
+npm install
 ```
 
 ### Development
