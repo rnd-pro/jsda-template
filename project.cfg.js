@@ -6,8 +6,13 @@ export default {
     port: 3000,
     routes: './src/dynamic-pages/routes/routes.js',
     cache: {
-      // Pages depend on the login state, so every request is rendered
-      inMemory: false,
+      inMemory: true,
+      // Pages that depend on the login state
+      exclude: [
+        '/',
+        '/login/',
+        '/dashboard/',
+      ],
     },
     baseDir: './src/dynamic-pages/',
     getRouteFn,
