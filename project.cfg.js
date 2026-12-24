@@ -6,10 +6,8 @@ export default {
     port: 3000,
     routes: './src/dynamic-pages/routes/routes.js',
     cache: {
-      inMemory: true,
-      exclude: [
-        '/dashboard/',
-      ],
+      // Pages depend on the login state, so every request is rendered
+      inMemory: false,
     },
     baseDir: './src/dynamic-pages/',
     getRouteFn,
@@ -58,11 +56,10 @@ export default {
   },
   sitemap: {
     enabled: true,
-    baseUrl: 'https://my-site.com/',
+    // The GitHub Pages workflow sets SITE_URL. Put your address here for other hostings
+    baseUrl: process.env.SITE_URL || 'https://my-site.com/',
     exclude: [
-      '/dashboard/',
-      '/404/',
-      '/login/',
+      '/404.html',
     ],
   },
   markdown: {

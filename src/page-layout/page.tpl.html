@@ -6,17 +6,16 @@
   <title>{[TITLE]}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <base href="{[BASE_PATH]}">
+  {[HEAD_CONTENT]}
+  <link rel="stylesheet" href="{[CSS_PATH]}">
   {[ICONS_LINK]}
   {[IMPORTMAP]}
-  <base href="{[BASE_HREF]}">
-  <link rel="stylesheet" href="{[CSS_PATH]}"></link>
   <script type="module" src="{[JS_PATH]}"></script>
 </head>
 <body>
   <header>{[HEADER_CONTENT]}</header>
-  <main>
-    {[CONTENT]}
-  </main>
+  <main>{[CONTENT]}</main>
   <footer>{[FOOTER_CONTENT]}</footer>
 </body>
 </html>

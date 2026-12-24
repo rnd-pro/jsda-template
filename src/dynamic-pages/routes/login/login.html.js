@@ -1,20 +1,11 @@
-import fs from 'fs';
-// Apply data to template
-import { applyData } from 'jsda-kit/iso/applyData.js';
-// Importmap generation
-import IMPORTMAP from 'jsda-kit/node/importmap.js';
-// Google Icons link
-import iconsLink from '../../../icons/link.html.js';
+import { getPage } from '../../getPage.js';
 
-let template = fs.readFileSync(new URL('./login.tpl.html', import.meta.url), 'utf-8');
-
-export default applyData(template, {
-  IMPORTMAP,
-  ICONS_LINK: iconsLink,
-  TITLE: 'Login Page',
-  BASE_HREF: '../',
-  CSS_PATH: './routes/login/login.css.js',
-  JS_PATH: './js/index.js',
+export default getPage({
+  TITLE: 'Login',
   HEADER_CONTENT: 'Login Page',
-  FOOTER_CONTENT: `&copy; ${new Date().getFullYear()}`,
+  // The server fills LOGIN_MESSAGE on every request, see getDataFn in ../../node/handlers.js
+  CONTENT: /*html*/ `
+<login-widget message="{[LOGIN_MESSAGE]}"></login-widget>
+<a href="./html-app/">Try the HTML-app starter</a>
+`,
 });

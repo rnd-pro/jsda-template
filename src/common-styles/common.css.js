@@ -45,6 +45,7 @@ article {
   max-width: var(--col-w);
   min-height: calc(100vh - var(--ui-size) * 2);
   padding: var(--gap-max);
+  overflow-wrap: break-word;
 
   blockquote {
     display: block;
@@ -115,6 +116,11 @@ article {
     th, td {
       padding: var(--gap-mid);
       border: var(--gap-min) solid currentColor;
+    }
+
+    @media (max-width: 640px) {
+      display: block;
+      overflow-x: auto;
     }
   }
 }

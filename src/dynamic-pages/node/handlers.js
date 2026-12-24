@@ -1,4 +1,4 @@
-import routes from '../routes/routes.js';
+const LOGIN_COOKIE = 'access_token';
 
 let accessToken = '';
 // A variable specifier keeps type checks independent of the optional, gitignored secrets file
@@ -7,47 +7,49 @@ let accessTokenPath = '../../../secrets/access.js';
 try {
   accessToken = (await import(accessTokenPath)).default;
 } catch (e) {
-  console.warn(`No access token found at ${accessTokenPath}`);
-  console.warn('Create secret token file to use simple auth check');
+  // A new clone has no secrets yet, and the login page explains how to add them
+  if (e.code !== 'ERR_MODULE_NOT_FOUND') console.warn('Cannot read secrets/access.js:', e.message);
 }
 
 /**
- * 
- * @param {String} route 
- * @param {String} url 
- * @param {import('http').IncomingHttpHeaders} headers 
- * @returns 
+ * @param {import('http').IncomingHttpHeaders} headers
+ * @returns {Boolean}
+ */
+function isLoggedIn(headers) {
+  let cookie = LOGIN_COOKIE + '=' + encodeURIComponent(accessToken);
+  return !!accessToken && !!headers.cookie?.split('; ').includes(cookie);
+}
+
+/**
+ * @param {import('http').IncomingHttpHeaders} headers
+ * @returns {String}
+ */
+function getLoginMessage(headers) {
+  if (!accessToken) return 'Login is not set up. Add your access token to secrets/access.js and restart the server.';
+  let hasWrongToken = headers.cookie?.includes(LOGIN_COOKIE + '=') && !isLoggedIn(headers);
+  return hasWrongToken ? 'Wrong access token.' : '';
+}
+
+/**
+ * Data for the `{[KEY]}` tokens of the requested page
+ * @param {String} route
+ * @param {String} url
+ * @param {import('http').IncomingHttpHeaders} headers
+ * @returns {Promise<Object<string, string>>}
  */
 export async function getDataFn(route, url, headers) {
-  return {};
+  return {
+    LOGIN_MESSAGE: getLoginMessage(headers),
+  };
 }
 
 /**
- * 
- * @param {String} url 
- * @param {import('http').IncomingHttpHeaders} headers 
- * @returns 
+ * Called for the addresses from routes.js. An empty string keeps the requested route
+ * @param {String} url
+ * @param {import('http').IncomingHttpHeaders} headers
+ * @returns {Promise<String>}
  */
 export async function getRouteFn(url, headers) {
-  //console.log(headers);
-  //console.log(url);
-  let route = url.split('?')[0];
-  if (!routes[route]) {
-    return '/404/';
-  }
-  // Simple auth check
-  if (route === '/dashboard/' && !headers.cookie?.includes('access_token=')) {
-    return  '/login/';
-  }
-  let cookiesObj = {};
-  headers.cookie?.split(';').forEach(cookieStr => {
-    let [key, value] = cookieStr.trim().split('=');
-    cookiesObj[key] = value;
-  });
-  if (route === '/dashboard/' && accessToken && cookiesObj.access_token === accessToken) {
-    return route;
-  } else if (route === '/dashboard/') {
-    return '/login/';
-  }
-  return '';
+  let isDashboard = /^\/dashboard\/?$/.test(url.split('?')[0]);
+  return isDashboard && !isLoggedIn(headers) ? '/login/' : '';
 }

@@ -30,7 +30,7 @@ Powered by **[JSDA-Kit](https://github.com/rnd-pro/jsda-kit)** as the core under
 - **HTML-app Starter** — a task board with HTML-defined custom elements, reactive JSON state, record editing, search, filters and explicit browser saving. Application behavior is declared in HTML; the JavaScript entry only loads the runtime.
 - **Powerful Isomorphic Application Data Management** - flexible Pub/Sub based data context objects (Symbiote.js).
 - **Automated Import Maps** — CDN-resolved import maps generated from `package.json` dependencies for efficient resource sharing (micro-frontend architecture, widgets, etc.).
-- **Markdown to HTML** — pull and render remote or local Markdown files.
+- **Markdown to HTML** - render Markdown files from the project or from installed packages.
 - **Code Highlighting** — fenced code blocks in Markdown are syntax-highlighted at build time.
 - **Asset Minification & Bundling** — on-the-fly minification of JS, CSS, HTML, and SVG with configurable excludes.
 - **Sitemap Generation** — automatic `sitemap.xml` output during SSG builds with exclude patterns.
@@ -44,6 +44,7 @@ Powered by **[JSDA-Kit](https://github.com/rnd-pro/jsda-kit)** as the core under
 .
 ├── src/
 │   ├── common-styles/              # Shared CSS modules and design tokens
+│   ├── page-layout/                # Page document shared by static and dynamic pages
 │   ├── dynamic-pages/              # Dynamic application (JSDA server endpoints)
 │   ├── static-pages/               # Static site generation (SSG) sources
 │   ├── ui-components/              # HTML-app fragments and class-based web components
@@ -52,7 +53,7 @@ Powered by **[JSDA-Kit](https://github.com/rnd-pro/jsda-kit)** as the core under
 ├── types/                          # TypeScript definitions (JSDoc)
 ├── cit/                            # Cloud Images Toolkit workspace
 ├── dist/                           # Output directory for the static build
-├── secrets/                        # Sensitive data (e.g. auth configurations)
+├── secrets/                        # Sensitive data (e.g. auth configurations), not stored in git
 │
 ├── project.cfg.js                  # Main project configuration
 ├── cit-config.json                 # Cloud Images Toolkit configuration
@@ -91,7 +92,7 @@ npm install
 **Static site** (SSG build with watcher + SSR for web components + dev server):
 
 ```bash
-npx jsda ssg
+npm run dev
 ```
 
 Output goes to `dist/`.
@@ -99,10 +100,20 @@ Output goes to `dist/`.
 **Dynamic app** (JSDA server + SSR for web components):
 
 ```bash
-npx jsda serve
+npm run serve
 ```
 
-The server starts at `http://localhost:3000`. Routes are defined in `src/dynamic-pages/routes/routes.js`.
+The server starts at `http://localhost:3000`. Routes are defined in `src/dynamic-pages/routes/routes.js`. The `/404/` route is the page for unknown addresses.
+
+### Login Example
+
+The `/dashboard/` page opens only with an access token. Put your own token into `secrets/access.js` and restart the server:
+
+```js
+export default 'your-access-token';
+```
+
+Then enter the same token on the login page. The check is in `src/dynamic-pages/node/handlers.js`. It is a minimal example with one shared token, so use a complete authentication solution for real accounts.
 
 ### Production Build
 
@@ -110,7 +121,7 @@ The server starts at `http://localhost:3000`. Routes are defined in `src/dynamic
 npm run build
 ```
 
-Runs `jsda build` and copies `robots.txt` to the output directory.
+Builds the static site into `dist/`, with `sitemap.xml` and `robots.txt`. Both use the site address from `sitemap.baseUrl` in `project.cfg.js`, so replace the sample address with yours. The GitHub Pages workflow sets the address itself.
 
 ### HTML-app Starter
 
@@ -131,7 +142,7 @@ Browser saving needs HTTPS or loopback HTTP, Web Locks and IndexedDB. It stores 
 
 ### GitHub Pages
 
-A GitHub Actions workflow (`.github/workflows/deploy-pages.yml`) is included. It builds the static site and deploys `dist/` to GitHub Pages on every push to `main`.
+A GitHub Actions workflow (`.github/workflows/deploy-pages.yml`) is included. It checks types, builds the static site and deploys `dist/` to GitHub Pages on every push to `main`.
 
 To enable it:
 
@@ -148,23 +159,13 @@ For the best developer experience, we strongly recommend enabling syntax highlig
 
 If you are using **VS Code**, install the appropriate extension (F.e. [es6-string-html](https://github.com/0x00000001A/es6-string-html)). This will highlight, lint and enable auto-completion for HTML, SVG and CSS embedded inside your JavaScript files.
 
-### Optional TypeScript Setup
+### Type Checks
 
-We use JSDoc annotations within standard JavaScript files to provide type safety via TypeScript. If you do not have TypeScript installed globally or supported natively in your IDE, you can still run type checks locally.
-
-Install `typescript` as a dev dependency:
-
-```bash
-npm install -D typescript
-```
-
-Then, you can run the included npm script to verify your types across the project:
+We use JSDoc annotations within standard JavaScript files to provide type safety via TypeScript. TypeScript is already in the dev dependencies, and there is no compilation step:
 
 ```bash
 npm run check:types
 ```
-
-This will run `npx tsc --noEmit` to validate your types against `tsconfig.json` without unnecessary compiling the source code.
 
 ## Project Configuration
 

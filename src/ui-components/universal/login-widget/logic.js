@@ -7,14 +7,12 @@ export class LoginWidget extends Symbiote {
   // ISO-flag related documentation: https://github.com/symbiotejs/symbiote.js/blob/main/docs/flags.md#isomode
   isoMode = true;
 
-  onLoginClicked() {
-    let token = this.ref.password.value.trim();
-    if (token) {
-      document.cookie = `access_token=${token}; path=/`;
-      window.location.href = '/dashboard/';
-    } else {
-      alert('Please enter an access token');
-    }
+  /** @param {SubmitEvent} e */
+  onLogin(e) {
+    e.preventDefault();
+    let token = encodeURIComponent(this.ref.password.value.trim());
+    document.cookie = `access_token=${token}; path=/; SameSite=Lax`;
+    window.location.href = '/dashboard/';
   }
 }
 

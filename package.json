@@ -23,6 +23,8 @@
   "author": "team@rnd-pro.com",
   "type": "module",
   "scripts": {
+    "dev": "npx jsda ssg",
+    "serve": "npx jsda serve",
     "check:types": "npx tsc --noEmit",
     "build": "npx jsda build"
   },

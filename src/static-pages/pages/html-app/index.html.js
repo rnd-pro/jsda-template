@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import { getPage } from '../../getPage.js';
 
 export default await getPage({
-  BASE_PATH: '../../',
+  PAGE_PATH: 'pages/html-app/',
   TITLE: 'Symbiote HTML-app Starter',
   HEADER_CONTENT: 'JSDA Stack Reference: HTML-app',
   CSS_PATH: 'pages/html-app/index.css',

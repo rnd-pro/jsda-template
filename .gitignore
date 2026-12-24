@@ -16,6 +16,7 @@ TMP
 build
 dist
 env
+planning
 .project-graph-cache.json
 
 ## Cloud Images Toolkit

@@ -1,14 +1,25 @@
 export default /*css*/ `
 login-widget {
-  display: flex;
-  flex-direction: column;
-  margin: auto;
+  display: block;
   background-color: var(--clr-2);
   color: var(--clr-1);
-  gap: var(--gap-mid);
   padding: var(--gap-max);
   width: 100%;
   max-width: 300px;
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-mid);
+  }
+
+  p {
+    margin: 0;
+
+    &:empty {
+      display: none;
+    }
+  }
 
   input {
     height: var(--ui-size);
