@@ -1,0 +1,28 @@
+<div class="toolbar">
+  <label>Search notes
+    <input type="search" bind="value: NOTES/query; oninput: [pub-to-200]NOTES/query">
+  </label>
+  <sym-context bind="$: NOTES/sort">
+    <fieldset>
+      <legend>Order</legend>
+      <label><input type="radio" name="note-order" action-data="NOTES/newestFirst"
+        bind="checked: newest; onchange: [set]NOTES/sort"> Newest first</label>
+      <label><input type="radio" name="note-order" action-data="NOTES/oldestFirst"
+        bind="checked: oldest; onchange: [set]NOTES/sort"> Oldest first</label>
+      <label><input type="radio" name="note-order" action-data="NOTES/titleOrder"
+        bind="checked: byTitle; onchange: [set]NOTES/sort"> By title</label>
+    </fieldset>
+  </sym-context>
+</div>
+
+<p role="status"><span bind="textContent: NOTES/shown"></span> of <span bind="textContent: NOTES/total"></span> notes shown</p>
+<sym-collection data="NOTES/notes" search="NOTES/query" search-fields="title,summary,tagText" sort="NOTES/sort"
+  pub-map="NOTES/shown: count; NOTES/total: totalCount">
+  <div itemize="items" item-tag="note-item"></div>
+  <sym-conditional when="^empty">
+    <div class="toolbar">
+      <span>No notes found.</span>
+      <button type="button" value="" bind="hidden: !NOTES/query; onclick: [set]NOTES/query">Clear search</button>
+    </div>
+  </sym-conditional>
+</sym-collection>

@@ -8,7 +8,7 @@ const template = fs.readFileSync(new URL('./page.tpl.html', import.meta.url), 'u
 /**
  * @typedef {Object} PageLayoutData
  * @property {String} TITLE
- * @property {String} BASE_PATH
+ * @property {String} BASE_PATH Folder that relative links start from. Empty for the folder of the page itself
  * @property {String} CSS_PATH
  * @property {String} JS_PATH
  * @property {String} HEADER_CONTENT
@@ -26,6 +26,7 @@ export function renderPage(data) {
   return applyData(template, {
     IMPORTMAP,
     ICONS_LINK,
+    BASE_TAG: data.BASE_PATH ? /*html*/ `<base href="${data.BASE_PATH}">` : '',
     HEAD_CONTENT: '',
     FOOTER_CONTENT: `JSDA Template &copy; ${new Date().getFullYear()}`,
     ...data,

@@ -133,6 +133,18 @@ Open `/notes/` on the static development server. One folder of Markdown files be
 
 To add a note, copy a note folder and edit its `note.md`.
 
+### Notes App
+
+Open `/notes-app.html` on the static development server. It is an application over the same notes, built from HTML and JSON without custom JavaScript:
+
+- `notes-app/app.html` is the frame with shared data, reusable components and messages. It uses `sym-router`, and every note has its own address.
+- `notes-app/copy-views/` contains the views. The build copies them as they are, and `sym-import` loads the current one. A note is loaded from its HTML fragment.
+- `notes-app/appData.js` turns the notes into the JSON file and the routes of the app.
+- Favorites and settings are saved in the browser right after a change.
+- The theme and palettes are values of the same color variables that all pages use.
+
+The router keeps the current view in the query, for example `?favorites`, so the app works on any static hosting. Such addresses do not work together with a `<base>` tag of another folder, so the page is at the root of the site, where the layout adds no `<base>`.
+
 ### HTML-app Starter
 
 Open `/pages/html-app/` on the static development server, or `/html-app/` on the dynamic server. The static example also works under a deployment subdirectory, such as GitHub Pages. Use the **HTML-app Starter** navigation link to find it.
@@ -141,10 +153,10 @@ The shared [task-board template](./src/ui-components/html-app/task-board/templat
 
 - `sym-context` declares the task list and draft as JSON. The nested draft context uses `bind` for incoming data and `pub-to` for edits.
 - `sym-component reg="starter-task"` defines a reusable custom element entirely in HTML. `sym-collection` renders its instances with Itemize, preserving record IDs while searching and filtering.
-- Native controls use declarative actions to append, edit, complete and delete records. `pub-map` publishes the visible and total counts.
+- Native controls use declarative actions to append, edit, sort, complete and delete records, one by one or all at once. `pub-map` publishes the visible and total counts.
 - **Save in this browser** persists only `tasks`; **Restore saved tasks** discards unsaved task edits. Saved tasks restore on the next visit. Storage errors and changes from another tab are shown in the UI.
 
-Both page entries import `@symbiotejs/symbiote/html-app`. The package is a direct dependency, and `project.cfg.js` maps both its core and HTML-app entry to versioned CDN modules. Shared styling lives beside the HTML fragment; no application classes or custom event handlers are needed for this example.
+Both page entries import `@symbiotejs/symbiote/html-app/webmcp`. It is the HTML-app runtime with [WebMCP](https://github.com/symbiotejs/symbiote.js/blob/main/docs/webmcp.md) support: controls with a `toolname` are also offered as tools to browser agents. Import `@symbiotejs/symbiote/html-app` if you do not need it. The package is a direct dependency, and `project.cfg.js` maps its entries to versioned CDN modules. Shared styling lives beside the HTML fragment; no application classes or custom event handlers are needed for this example.
 
 This task board initializes in the browser. The existing universal components still demonstrate JSDA's SSR and hydration path. For HTML-app SSR, follow the foundation's [server rendering and hydration contract](https://github.com/symbiotejs/symbiote.js/blob/main/html-app/README.md#server-rendering-and-hydration), including explicit owner cleanup and hydration bindings.
 

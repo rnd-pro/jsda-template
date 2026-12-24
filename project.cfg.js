@@ -26,6 +26,7 @@ export default {
       'index.*.js',
       '404.html.js',
       'note.html.js',
+      'notes-app.html.js',
       'llms.txt.js',
       'robots.txt.js',
     ],
@@ -62,6 +63,7 @@ export default {
     packageList: [
       '@symbiotejs/symbiote',
       '@symbiotejs/symbiote/html-app',
+      '@symbiotejs/symbiote/html-app/webmcp',
     ],
     srcSchema: 'https://cdn.jsdelivr.net/npm/{pkg-name}/+esm',
     polyfills: false,
@@ -74,6 +76,7 @@ export default {
     exclude: [
       '/404.html',
       '/note.html',
+      '/notes-app/views/',
     ],
   },
   markdown: {

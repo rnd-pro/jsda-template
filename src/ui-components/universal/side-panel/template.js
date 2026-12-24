@@ -10,6 +10,10 @@ const menuData = [
     path: './notes/',
   },
   {
+    name: 'Notes app',
+    path: './notes-app.html?notes',
+  },
+  {
     name: 'HTML-app',
     path: './pages/html-app/',
   },

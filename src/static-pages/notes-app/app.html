@@ -1,0 +1,114 @@
+<div class="html-app notes-app">
+  <sym-component reg="favorite-button">
+    <template>
+      <sym-collection data="USER/favorites" filter="^match">
+        <span bind="onclick: [persist]USER">
+          <button type="button" action-data="^favorite"
+            bind="hidden: !empty; onclick: [append]USER/favorites">Add to favorites</button>
+          <button type="button" action-match="^match"
+            bind="hidden: empty; onclick: [remove-matching]USER/favorites">Remove from favorites</button>
+        </span>
+      </sym-collection>
+    </template>
+  </sym-component>
+
+  <sym-component reg="note-item">
+    <template>
+      <a bind="textContent: title; @href: href; onclick: [navigate]ROUTER"></a>
+      <p bind="textContent: summary"></p>
+      <small><time bind="textContent: dateText; @datetime: date"></time> <span bind="textContent: tagText"></span></small>
+      <favorite-button></favorite-button>
+    </template>
+  </sym-component>
+
+  <sym-component reg="favorite-item">
+    <template>
+      <sym-collection data="NOTES/notes" filter="^match">
+        <div itemize="items" item-tag="note-item"></div>
+      </sym-collection>
+    </template>
+  </sym-component>
+
+  <sym-component reg="note-actions">
+    <template>
+      <div class="toolbar">
+        <favorite-button></favorite-button>
+        <a bind="@href: page">Open as a separate page</a>
+        <a href="?notes" bind="onclick: [navigate]ROUTER">All notes</a>
+      </div>
+    </template>
+  </sym-component>
+
+  <sym-context ctx="USER" storage-key="jsda-template-notes-app" storage-keys="favorites,settings">
+    <script type="application/json">
+      {
+        "favorites": [],
+        "settings": {"theme": "light", "palette": "mono", "summaries": true},
+        "defaults": {"theme": "light", "palette": "mono", "summaries": true}
+      }
+    </script>
+
+    <sym-context ctx="NOTES" src="notes-app/index.json">
+      <script type="application/json">
+        {
+          "notes": [],
+          "query": "",
+          "sort": {"field": "date", "direction": "desc", "newest": true, "oldest": false, "byTitle": false},
+          "newestFirst": {"field": "date", "direction": "desc", "newest": true, "oldest": false, "byTitle": false},
+          "oldestFirst": {"field": "date", "direction": "asc", "newest": false, "oldest": true, "byTitle": false},
+          "titleOrder": {"field": "title", "direction": "asc", "newest": false, "oldest": false, "byTitle": true},
+          "shown": 0,
+          "total": 0,
+          "viewError": ""
+        }
+      </script>
+
+      <sym-context bind="$: USER/settings">
+        <div bind="dataset.theme: theme; dataset.palette: palette; dataset.summaries: summaries">
+          <sym-router ctx="ROUTER">
+            <script type="application/json">{[ROUTES]}</script>
+            <h1 bind="textContent: title"></h1>
+            <nav class="toolbar" aria-label="Views" bind="dataset.route: route">
+              <a href="?notes" bind="onclick: [navigate]ROUTER">Notes</a>
+              <a href="?favorites" bind="onclick: [navigate]ROUTER">Favorites</a>
+              <a href="?settings" bind="onclick: [navigate]ROUTER">Settings</a>
+            </nav>
+
+            <sym-conditional when="USER/storageConflict" behavior="hide">
+              <p role="alert" bind="hidden: !USER/storageError">Favorites and settings are not saved:
+                <span bind="textContent: USER/storageErrorMessage"></span></p>
+            </sym-conditional>
+            <sym-conditional when="USER/storageConflict">
+              <div class="toolbar" role="alert">
+                <span>Favorites or settings changed in another tab.</span>
+                <button type="button" bind="onclick: [restore]USER">Use saved data</button>
+                <button type="button" action-overwrite bind="onclick: [persist]USER">Keep mine</button>
+              </div>
+            </sym-conditional>
+            <sym-conditional when="NOTES/loadError">
+              <div class="toolbar" role="alert">
+                <span>The notes are not loaded: <span bind="textContent: NOTES/loadErrorMessage"></span></span>
+                <button type="button" bind="onclick: [load]NOTES">Try again</button>
+              </div>
+            </sym-conditional>
+            <sym-conditional when="NOTES/viewError">
+              <div class="toolbar" role="alert">
+                <span>This view is not loaded: <span bind="textContent: NOTES/viewError"></span></span>
+                <sym-context bind="$: ROUTER/params"><a bind="@href: href">Try again</a></sym-context>
+              </div>
+            </sym-conditional>
+
+            <sym-import bind="src: ROUTER/src" pub-map="NOTES/viewError: loadErrorMessage">
+              <p>Loading...</p>
+            </sym-import>
+            <sym-collection data="NOTES/notes" filter="ROUTER/params">
+              <div itemize="items" item-tag="note-actions"></div>
+            </sym-collection>
+          </sym-router>
+        </div>
+      </sym-context>
+    </sym-context>
+  </sym-context>
+</div>
+
+<noscript><p>Enable JavaScript to use the app, or read the <a href="notes/">notes as pages</a>.</p></noscript>

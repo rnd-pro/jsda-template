@@ -27,7 +27,7 @@ export async function getPage(pageData) {
 
   return renderPage({
     TITLE: pageData.TITLE,
-    BASE_PATH: pageData.BASE_PATH || '../'.repeat(depth) || './',
+    BASE_PATH: pageData.BASE_PATH ?? '../'.repeat(depth),
     HEAD_CONTENT: /*html*/ `<link rel="icon" type="image/svg+xml" href="./logo/index.svg">${pageData.HEAD_CONTENT || ''}`,
     CSS_PATH: pageData.CSS_PATH || 'css/index.css',
     JS_PATH: pageData.JS_PATH || 'js/index.js',

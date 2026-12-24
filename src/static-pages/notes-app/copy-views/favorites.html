@@ -1,0 +1,6 @@
+<sym-collection data="USER/favorites">
+  <div itemize="items" item-tag="favorite-item"></div>
+  <sym-conditional when="^empty">
+    <p>No favorites yet. Add them from the <a href="?notes" bind="onclick: [navigate]ROUTER">list of notes</a>.</p>
+  </sym-conditional>
+</sym-collection>

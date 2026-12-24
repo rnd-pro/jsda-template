@@ -1,0 +1,24 @@
+<div bind="onchange: [persist]USER">
+  <sym-context bind="$: USER/settings" pub-to="USER/settings">
+    <div class="toolbar">
+      <label>Theme
+        <select bind="value: theme; onchange: [pub-to]theme">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+          <option value="system">As in the system</option>
+        </select>
+      </label>
+      <label>Palette
+        <select bind="value: palette; onchange: [pub-to]palette">
+          <option value="mono">Mono</option>
+          <option value="paper">Paper</option>
+          <option value="ink">Ink</option>
+        </select>
+      </label>
+    </div>
+    <label><input type="checkbox" bind="checked: summaries; onchange: [pub-to]summaries"> Show summaries in lists</label>
+  </sym-context>
+</div>
+<div class="toolbar" bind="onclick: [persist]USER">
+  <button type="button" action-data="USER/defaults" bind="onclick: [set]USER/settings">Restore defaults</button>
+</div>

@@ -6,16 +6,23 @@ import { getNote } from './notes.js';
 export const FEED_LINK = /*html*/ `<link rel="alternate" type="application/rss+xml" title="Notes" href="./notes/index.xml">`;
 
 /**
+ * @param {String} date
+ * @returns {String}
+ */
+export function formatDate(date) {
+  return new Date(date).toLocaleDateString('en', {
+    dateStyle: 'long',
+    timeZone: 'UTC',
+  });
+}
+
+/**
  * Date and tags of a note
  * @param {import('./notes.js').Note} note
  * @returns {String}
  */
 export function renderNoteInfo(note) {
-  let date = new Date(note.date).toLocaleDateString('en', {
-    dateStyle: 'long',
-    timeZone: 'UTC',
-  });
-  return /*html*/ `<small><time datetime="${note.date}">${date}</time>${note.tags.map((tag) => ' #' + escapeMarkup(tag)).join('')}</small>`;
+  return /*html*/ `<small><time datetime="${note.date}">${formatDate(note.date)}</time>${note.tags.map((tag) => ' #' + escapeMarkup(tag)).join('')}</small>`;
 }
 
 /**
@@ -41,14 +48,13 @@ ${await renderMarkdown(note.markdown, note.path)}
 }
 
 /**
- * HTML fragment of a note, for loading into another page
+ * HTML fragment of a note, for loading into another page that shows the title itself
  * @param {String} moduleUrl
  * @returns {Promise<String>}
  */
 export async function getNoteFragment(moduleUrl) {
   let note = getNote(moduleUrl);
   return /*html*/ `
-<h2>${escapeMarkup(note.title)}</h2>
 <p>${renderNoteInfo(note)}</p>
 ${await renderMarkdown(note.markdown)}
 `;
