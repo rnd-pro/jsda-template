@@ -2,7 +2,7 @@
   <sym-component reg="starter-task">
     <template>
       <div class="toolbar task-row" role="listitem">
-        <label class="task-done">
+        <label>
           <input type="checkbox" toolname="set_task_done" tooldescription="Mark this task as done or not done."
             bind="checked: done; @checked: done; onchange: [item-pub]done">
           Done

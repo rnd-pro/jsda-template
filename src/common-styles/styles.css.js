@@ -8,7 +8,6 @@ export default /*css*/ `
 ${common}
 
 body {
-  display: block;
   padding-left: var(--ui-size);
 }
 
@@ -27,6 +26,11 @@ header {
   border-bottom: var(--gap-min) solid currentColor;
   padding-left: var(--calc-gap-aside);
   padding-right: var(--calc-gap-aside);
+
+  @media (max-width: 640px) {
+    font-size: 1rem;
+    gap: var(--gap-mid);
+  }
 }
 
 footer {

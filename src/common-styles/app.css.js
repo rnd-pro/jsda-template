@@ -1,8 +1,8 @@
-/** Controls, navigation and lists of the application examples */
+import zigzag from './zigzag.css.js';
+
+/** Navigation and lists of the application examples */
 export default /*css*/ `
 .app {
-  accent-color: var(--clr-2);
-
   /* A context with "sync" is rendered on the server and can be read without JavaScript */
   sym-context:not(:defined, [sync]) {
     display: none;
@@ -14,33 +14,41 @@ export default /*css*/ `
     align-items: end;
     gap: var(--gap-mid);
     margin-block: var(--gap-max);
+
+    &:has(fieldset) {
+      row-gap: var(--gap-max);
+    }
   }
 
-  label:has(> [type="search"], > select) {
-    display: grid;
+  /* Tabs. The current one covers the line under the row */
+  nav {
+    display: flex;
     gap: var(--gap-mid);
-  }
+    margin-block: var(--gap-max);
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: linear-gradient(var(--clr-2) 0 100%) bottom / 100% var(--gap-min) no-repeat;
 
-  input:not([type="checkbox"], [type="radio"]), select, button {
-    min-height: var(--ui-size);
-    padding-inline: var(--gap-mid);
-    font: inherit;
-    max-width: 100%;
-    min-width: 0;
-  }
+    a {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      height: var(--ui-size);
+      padding-inline: var(--gap-mid);
+      border: var(--gap-min) solid transparent;
+      border-bottom: none;
+      font-weight: normal;
+      text-decoration: none;
 
-  fieldset {
-    margin: 0;
-  }
+      &[aria-current="page"] {
+        background-color: var(--clr-1);
+        border-color: var(--clr-2);
+      }
 
-  nav a {
-    padding: var(--gap-mid);
-    border: var(--gap-min) solid currentColor;
-    text-decoration: none;
-
-    &[aria-current="page"] {
-      background-color: var(--clr-2);
-      color: var(--clr-1);
+      /* The row cuts off an outline outside of a tab */
+      &:focus-visible {
+        outline-offset: calc(var(--gap-min) * -3);
+      }
     }
   }
 
@@ -48,16 +56,22 @@ export default /*css*/ `
     display: grid;
     justify-items: start;
     gap: var(--gap-mid);
-    padding-block: var(--gap-max);
-    border-bottom: 1px solid currentColor;
+    padding-top: var(--gap-max);
 
     p {
       margin: 0;
     }
-  }
 
-  [hidden] {
-    display: none;
+    &::after {
+      ${zigzag}
+      width: 100%;
+      margin-top: var(--gap-mid);
+      content: "";
+    }
+
+    &:last-of-type::after {
+      display: none;
+    }
   }
 }
 `;

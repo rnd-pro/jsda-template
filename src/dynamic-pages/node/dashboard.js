@@ -47,7 +47,7 @@ function renderTags(notes, currentTag) {
   let tags = [...new Set(notes.flatMap((note) => note.tags))].sort();
   let renderLink = (href, text, isCurrent) => /*html*/ `<a href="${href}"${isCurrent ? ' aria-current="page"' : ''}>${escapeMarkup(text)}</a>`;
   return /*html*/ `
-<nav class="toolbar" aria-label="Tags">
+<nav aria-label="Tags">
   ${renderLink('/dashboard/', 'All', !currentTag)}
   ${tags.map((tag) => renderLink(getHref('tag', tag), '#' + tag, tag === currentTag)).join('')}
 </nav>

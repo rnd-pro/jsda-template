@@ -43,8 +43,8 @@
     <script type="application/json">
       {
         "favorites": [],
-        "settings": {"theme": "light", "palette": "mono", "summaries": true},
-        "defaults": {"theme": "light", "palette": "mono", "summaries": true}
+        "settings": {"summaries": true},
+        "defaults": {"summaries": true}
       }
     </script>
 
@@ -64,11 +64,11 @@
       </script>
 
       <sym-context bind="$: USER/settings">
-        <div bind="dataset.theme: theme; dataset.palette: palette; dataset.summaries: summaries">
+        <div bind="dataset.summaries: summaries">
           <sym-router ctx="ROUTER">
             <script type="application/json">{[ROUTES]}</script>
             <h1 bind="textContent: title"></h1>
-            <nav class="toolbar" aria-label="Views" bind="dataset.route: route">
+            <nav aria-label="Views" bind="dataset.route: route">
               <a href="?notes" bind="onclick: [navigate]ROUTER">Notes</a>
               <a href="?favorites" bind="onclick: [navigate]ROUTER">Favorites</a>
               <a href="?settings" bind="onclick: [navigate]ROUTER">Settings</a>

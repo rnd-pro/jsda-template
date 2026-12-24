@@ -1,26 +1,17 @@
 import app from '../../../common-styles/app.css.js';
+import zigzag from '../../../common-styles/zigzag.css.js';
 
 export default /*css*/ `
 ${app}
 
 .task-board {
   .task-title {
-    display: grid;
     flex: 1 1 220px;
-    gap: var(--gap-mid);
-  }
-
-  .task-done {
-    align-self: center;
   }
 
   .task-list {
     list-style: none;
     padding: 0;
-  }
-
-  fieldset:has(> button) {
-    display: contents;
   }
 
   dialog[open] {
@@ -38,8 +29,19 @@ ${app}
   }
 
   .task-row {
-    padding-block: var(--gap-mid);
-    border-bottom: 1px solid currentColor;
+    margin-block: 0;
+    padding-top: var(--gap-max);
+
+    &::after {
+      ${zigzag}
+      flex-basis: 100%;
+      margin-top: var(--gap-mid);
+      content: "";
+    }
+  }
+
+  starter-task:last-of-type .task-row::after {
+    display: none;
   }
 }
 `;

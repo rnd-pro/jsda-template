@@ -143,6 +143,15 @@ npm run build
 
 Builds the static site into `dist/`, with `sitemap.xml` and `robots.txt`. Both use the site address from `sitemap.baseUrl` in `project.cfg.js`, so replace the sample address with yours. The GitHub Pages workflow sets the address itself.
 
+### Look and Controls
+
+Controls and other interface elements use two colors, one size and one width of borders. The values are variables in `src/common-styles/common.css.js`:
+
+- `--clr-light` and `--clr-dark` are the two colors. The dark theme swaps them, so styles use `--clr-1` for the background and `--clr-2` for the content.
+- `--ui-size` is the size of buttons, fields, checkboxes and radio buttons. Their styles are in `controls.css.js` in the same folder.
+- `theme-switch` in the header changes the theme and saves the choice in the browser. Until then, the pages follow the system theme.
+- Code blocks keep their own highlighting colors from `code.css.js`.
+
 ### Notes Example
 
 Open `/notes/` on the static development server. One folder of Markdown files becomes several kinds of output:
@@ -161,7 +170,6 @@ Open `/notes-app.html` on the static development server. It is an application ov
 - `notes-app/copy-views/` contains the views. The build copies them as they are, and `sym-import` loads the current one. A note is loaded from its HTML fragment.
 - `notes-app/appData.js` turns the notes into the JSON file and the routes of the app.
 - Favorites and settings are saved in the browser right after a change.
-- The theme and palettes are values of the same color variables that all pages use.
 
 The router keeps the current view in the query, for example `?favorites`, so the app works on any static hosting. Such addresses do not work together with a `<base>` tag of another folder, so the page is at the root of the site, where the layout adds no `<base>`.
 

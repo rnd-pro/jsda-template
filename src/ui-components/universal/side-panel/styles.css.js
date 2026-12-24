@@ -12,7 +12,6 @@ side-panel {
   padding: var(--gap-mid);
   gap: var(--gap-mid);
   min-width: 240px;
-  box-shadow: 0 0 6px 2px rgba(0, 0, 0, 0.2);
   transform: translateX(calc(-100% + var(--ui-size)));
   transition: .3s;
   border-right: var(--ui-size) solid var(--clr-2);
@@ -75,7 +74,6 @@ side-panel {
     transform: translateX(0);
     border-right: var(--gap-min) solid var(--clr-2);
     cursor: default;
-    box-shadow: none;
 
     [collapsed-btn] {
       opacity: 0;

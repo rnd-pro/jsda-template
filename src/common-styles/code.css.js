@@ -33,8 +33,10 @@ pre {
 
   code {
     display: block;
-    background-color: var(--clr-2);
-    color: var(--clr-1);
+    /* Dark in both themes, because the highlighting colors are light */
+    background-color: var(--clr-dark);
+    color: var(--clr-light);
+    border: var(--gap-min) solid var(--clr-2);
     padding: var(--gap-max);
     overflow-x: auto;
 

@@ -13,19 +13,5 @@ client-counter {
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
-
-  button {
-    padding: 0.35em 0.75em;
-    border: none;
-    border-radius: 4px;
-    background: var(--primary, #007acc);
-    color: #fff;
-    font-size: 1rem;
-    cursor: pointer;
-
-    &:hover {
-      opacity: 0.85;
-    }
-  }
 }
 `;

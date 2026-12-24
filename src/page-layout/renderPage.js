@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import { applyData } from 'jsda-kit/iso/applyData.js';
 import IMPORTMAP from 'jsda-kit/node/importmap.js';
 import ICONS_LINK from '../icons/link.html.js';
+import THEME_SCRIPT from '../ui-components/universal/theme-switch/themeScript.html.js';
 
 const template = fs.readFileSync(new URL('./page.tpl.html', import.meta.url), 'utf8');
 
@@ -26,6 +27,7 @@ export function renderPage(data) {
   return applyData(template, {
     IMPORTMAP,
     ICONS_LINK,
+    THEME_SCRIPT,
     BASE_TAG: data.BASE_PATH ? /*html*/ `<base href="${data.BASE_PATH}">` : '',
     HEAD_CONTENT: '',
     FOOTER_CONTENT: `JSDA Template &copy; ${new Date().getFullYear()}`,

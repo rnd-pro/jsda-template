@@ -1,11 +1,20 @@
+import controls from './controls.css.js';
+import zigzag from './zigzag.css.js';
+
 export default /*css*/ `
 @view-transition {
   navigation: auto;
 }
 
 :root {
-  --clr-1: #eee;
-  --clr-2: #212121;
+  color-scheme: light dark;
+  accent-color: var(--clr-2);
+
+  /* The dark theme swaps the two colors */
+  --clr-light: #eee;
+  --clr-dark: #212121;
+  --clr-1: light-dark(var(--clr-light), var(--clr-dark));
+  --clr-2: light-dark(var(--clr-dark), var(--clr-light));
 
   --gap-min: 2px;
   --gap-mid: 10px;
@@ -22,6 +31,20 @@ export default /*css*/ `
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
+a {
+  color: inherit;
+}
+
+hr {
+  ${zigzag}
+  margin-block: var(--gap-max);
+  border: none;
+}
+
 html, body {
   margin: 0;
   padding: 0;
@@ -30,7 +53,31 @@ html, body {
   color: var(--clr-2);
 }
 
+::-webkit-scrollbar {
+  width: var(--gap-mid);
+  height: var(--gap-mid);
+}
+
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner {
+  background-color: var(--clr-2);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--clr-1);
+  border: var(--gap-min) solid var(--clr-2);
+}
+
+/* Firefox. In other browsers this property would turn off the styles above */
+@supports not selector(::-webkit-scrollbar) {
+  :root {
+    scrollbar-color: var(--clr-1) var(--clr-2);
+  }
+}
+
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
   opacity: 1;
   transition: opacity 1s;
 
@@ -39,11 +86,14 @@ body {
   }
 }
 
+main {
+  flex-grow: 1;
+}
+
 article {
   display: block;
   margin: auto;
   max-width: var(--col-w);
-  min-height: calc(100vh - var(--ui-size) * 2);
   padding: var(--gap-max);
   overflow-wrap: break-word;
 
@@ -59,7 +109,6 @@ article {
   }
 
   a {
-    color: currentColor;
     font-weight: bold;
   }
 
@@ -124,4 +173,6 @@ article {
     }
   }
 }
+
+${controls}
 `;
