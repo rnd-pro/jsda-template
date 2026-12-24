@@ -1,9 +1,9 @@
-import CFG, { getSitemapConfig } from 'jsda-kit/cfg';
 import { getPage } from './getPage.js';
+import { SITE_URL } from './siteUrl.js';
 
 export default await getPage({
   // Hostings show this page at any address, so its links need the absolute path of the site
-  BASE_PATH: new URL(getSitemapConfig(CFG).baseUrl).pathname,
+  BASE_PATH: new URL(SITE_URL).pathname,
   TITLE: '404 - Page Not Found',
   HEADER_CONTENT: 'JSDAStack Reference Project',
   CONTENT: /*html*/ `

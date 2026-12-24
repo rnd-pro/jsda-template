@@ -1,6 +1,6 @@
-import CFG, { getSitemapConfig } from 'jsda-kit/cfg';
+import { SITE_URL } from './siteUrl.js';
 
 export default `User-agent: *
 Allow: /
-Sitemap: ${new URL('sitemap.xml', getSitemapConfig(CFG).baseUrl)}
+Sitemap: ${SITE_URL}sitemap.xml
 `;

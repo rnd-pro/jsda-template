@@ -20,11 +20,19 @@ export default {
       'index.js',
       'index.*.js',
       '404.html.js',
+      'note.html.js',
       'llms.txt.js',
       'robots.txt.js',
     ],
     copy: [],
     exclude: [],
+    // Shared sources outside of sourceDir that also start a rebuild
+    watch: [
+      './src/common-styles',
+      './src/icons',
+      './src/page-layout',
+      './README.md',
+    ],
   },
   ssr: {
     enabled: true,
@@ -60,6 +68,7 @@ export default {
     baseUrl: process.env.SITE_URL || 'https://my-site.com/',
     exclude: [
       '/404.html',
+      '/note.html',
     ],
   },
   markdown: {

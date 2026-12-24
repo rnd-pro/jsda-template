@@ -1,7 +1,6 @@
 import fs from 'node:fs';
-import CFG from 'jsda-kit/cfg';
-import { md2html } from 'jsda-kit/iso/md2html.js';
 import { renderPage } from '../page-layout/renderPage.js';
+import { renderMarkdown } from './renderMarkdown.js';
 
 /**
  * @typedef {Object} PageData
@@ -9,6 +8,7 @@ import { renderPage } from '../page-layout/renderPage.js';
  * @property {String} HEADER_CONTENT
  * @property {String} [PAGE_PATH] Page folder from the site root, for example `pages/cit/`
  * @property {String} [BASE_PATH]
+ * @property {String} [HEAD_CONTENT]
  * @property {String} [CSS_PATH]
  * @property {String} [JS_PATH]
  * @property {String} [CONTENT] Trusted application HTML, used instead of Markdown
@@ -17,29 +17,18 @@ import { renderPage } from '../page-layout/renderPage.js';
  */
 
 /**
- * The `<base>` tag changes the meaning of relative and `#heading` links, so both get full paths
- * @param {PageData} pageData
- * @returns {Promise<String>}
- */
-async function renderMarkdown(pageData) {
-  let markdown = fs.readFileSync(pageData.MD_PATH, 'utf8')
-    .replaceAll('](./', `](${pageData.MD_SOURCE_URL}`)
-    .replaceAll('](#', `](${pageData.PAGE_PATH || './'}#`);
-  return md2html(markdown, CFG.markdown);
-}
-
-/**
  * @param {PageData} pageData
  * @returns {Promise<String>}
  */
 export async function getPage(pageData) {
   let depth = (pageData.PAGE_PATH || '').split('/').length - 1;
-  let content = pageData.CONTENT ?? await renderMarkdown(pageData);
+  let content = pageData.CONTENT
+    ?? await renderMarkdown(fs.readFileSync(pageData.MD_PATH, 'utf8'), pageData.PAGE_PATH, pageData.MD_SOURCE_URL);
 
   return renderPage({
     TITLE: pageData.TITLE,
     BASE_PATH: pageData.BASE_PATH || '../'.repeat(depth) || './',
-    HEAD_CONTENT: /*html*/ `<link rel="icon" type="image/svg+xml" href="./logo/index.svg">`,
+    HEAD_CONTENT: /*html*/ `<link rel="icon" type="image/svg+xml" href="./logo/index.svg">${pageData.HEAD_CONTENT || ''}`,
     CSS_PATH: pageData.CSS_PATH || 'css/index.css',
     JS_PATH: pageData.JS_PATH || 'js/index.js',
     HEADER_CONTENT: /*html*/ `<img src="./logo/index.svg" width="40" height="40" alt="JSDA"> ${pageData.HEADER_CONTENT}`,

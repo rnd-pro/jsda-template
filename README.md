@@ -123,6 +123,16 @@ npm run build
 
 Builds the static site into `dist/`, with `sitemap.xml` and `robots.txt`. Both use the site address from `sitemap.baseUrl` in `project.cfg.js`, so replace the sample address with yours. The GitHub Pages workflow sets the address itself.
 
+### Notes Example
+
+Open `/notes/` on the static development server. One folder of Markdown files becomes several kinds of output:
+
+- `src/static-pages/notes/notes.js` reads the notes and exports an array
+- `index.html.js`, `index.json.js` and `index.xml.js` turn the array into a page, a JSON file and an RSS feed
+- every note folder has its text in `note.md` and makes a page and an HTML fragment for use in other pages
+
+To add a note, copy a note folder and edit its `note.md`.
+
 ### HTML-app Starter
 
 Open `/pages/html-app/` on the static development server, or `/html-app/` on the dynamic server. The static example also works under a deployment subdirectory, such as GitHub Pages. Use the **HTML-app Starter** navigation link to find it.
