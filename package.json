@@ -1,6 +1,6 @@
 {
   "name": "jsda-template",
-  "version": "0.1.21",
+  "version": "0.1.22",
   "description": "JSDA-Kit project template",
   "keywords": [
     "jsda",
@@ -34,7 +34,7 @@
   },
   "devDependencies": {
     "@types/node": "^24.5.2",
-    "cloud-images-toolkit": "^2.0.2",
+    "cloud-images-toolkit": "^2.0.3",
     "typescript": "^7.0.2"
   }
 }
