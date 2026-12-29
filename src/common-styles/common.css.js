@@ -112,6 +112,11 @@ article {
     font-weight: bold;
   }
 
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
   img[src^="https://rnd-pro.com/idn/"] {
     width: 100%;
   }
